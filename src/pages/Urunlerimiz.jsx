@@ -59,21 +59,32 @@ export default function Urunlerimiz() {
   }, [filtered.length]);
 
   return (
-    <Box className="relative">
-      <div className="absolute inset-0 tech-grid opacity-40" />
-      <Container
-        className="relative container-contained"
-        sx={{ py: { xs: 6, md: 10 } }}
-      >
-        <Paper className="p-5 md:p-7 rounded-2xl bg-slate-800/60 border border-white/10">
+    <Box sx={{ position: "relative" }}>
+      <Container sx={{ py: { xs: 6, md: 10 } }}>
+        <Paper
+          sx={{
+            p: { xs: 4, md: 6 },
+            borderRadius: "20px",
+            backgroundColor: "rgba(255,255,255,0.85)",
+            border: "1px solid #fcd34d",
+            boxShadow: "0 4px 20px rgba(249,115,22,0.1)",
+          }}
+        >
           <Stack spacing={3}>
             <Typography
               variant="h4"
-              sx={{ fontWeight: 900 }}
-              className="bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 bg-clip-text text-transparent"
+              sx={{
+                fontWeight: 900,
+                background:
+                  "linear-gradient(to right, #f97316, #fb923c, #fdba74)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
             >
               Ürünlerimiz
             </Typography>
+
+            {/* Arama Alanı */}
             <TextField
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -83,17 +94,31 @@ export default function Urunlerimiz() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon />
+                    <SearchIcon sx={{ color: "#f97316" }} />
                   </InputAdornment>
                 ),
               }}
             />
+
+            {/* Filtre Butonları */}
             <Stack direction="row" spacing={1} flexWrap="wrap">
               {["Yeni", "Popüler", "İndirim"].map((t) => (
                 <Chip
                   key={t}
                   label={t}
-                  color={activeTags.includes(t) ? "primary" : "default"}
+                  sx={{
+                    fontWeight: 600,
+                    color: activeTags.includes(t) ? "white" : "#f97316",
+                    backgroundColor: activeTags.includes(t)
+                      ? "#f97316"
+                      : "transparent",
+                    border: "1px solid #f97316",
+                    "&:hover": {
+                      backgroundColor: activeTags.includes(t)
+                        ? "#f97316"
+                        : "#fff3e0",
+                    },
+                  }}
                   onClick={() =>
                     setActiveTags((prev) =>
                       prev.includes(t)
@@ -109,6 +134,11 @@ export default function Urunlerimiz() {
                   setActiveTags([]);
                   setQuery("");
                 }}
+                sx={{
+                  color: "#f97316",
+                  fontWeight: 600,
+                  textTransform: "none",
+                }}
               >
                 Sıfırla
               </Button>
@@ -116,59 +146,100 @@ export default function Urunlerimiz() {
           </Stack>
         </Paper>
 
+        {/* Ürün Kartları */}
         <Box sx={{ mt: 5 }}>
           <Box
             sx={{
               display: "grid",
-              gap: 5,
-              gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+              gap: 4,
+              gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
             }}
           >
             {isBootLoading
               ? Array.from({ length: 8 }).map((_, i) => (
                   <Paper
                     key={`sk-${i}`}
-                    className="rounded-2xl overflow-hidden bg-slate-800/60 border border-white/10"
+                    className="rounded-lg overflow-hidden border border-orange-200"
                   >
                     <Skeleton
                       variant="rectangular"
                       className="w-full"
                       height={0}
-                      sx={{ paddingBottom: "100%" }}
+                      sx={{ paddingBottom: "75%" }}
                     />
-                    <div className="p-4">
+                    <Box sx={{ p: 3, pl: 4 }}>
                       <Skeleton width="60%" height={24} />
-                      <Skeleton width="90%" height={18} className="mt-2" />
-                    </div>
+                      <Skeleton width="90%" height={18} sx={{ mt: 2 }} />
+                    </Box>
                   </Paper>
                 ))
               : visibleItems.map((p) => (
                   <Paper
                     key={p.id}
-                    className="rounded-2xl overflow-hidden bg-slate-800/60 border border-white/10 hover:shadow-lg transition-shadow"
+                    sx={{
+                      borderRadius: "12px",
+                      overflow: "hidden",
+                      border: "1px solid #fde68a",
+                      backgroundColor: "rgba(255,255,255,0.9)",
+                      transition: "all 0.35s ease",
+                      "&:hover": {
+                        transform: "translateY(-4px)",
+                        boxShadow:
+                          "0 8px 20px rgba(249,115,22,0.25), 0 0 10px rgba(251,191,36,0.15)",
+                      },
+                    }}
                   >
-                    <div className="aspect-square bg-gradient-to-br from-slate-700 to-slate-600 p-3">
-                      <RouterLink to={`/urun/${p.id}`}>
-                        <div className="w-full h-full rounded-xl overflow-hidden">
-                          <img
-                            src={p.image}
-                            alt={p.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
+                    {/* Görsel */}
+                    {/* Görsel */}
+                    <Box
+                      sx={{
+                        height: 180,
+                        overflow: "hidden",
+                        "& img": {
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover", // Görsel artık tüm alanı kaplar
+                          borderRadius: 0,
+                        },
+                      }}
+                    >
+                      <RouterLink to={`/products/${p.id}`}>
+                        <img src={p.image} alt={p.title} />
                       </RouterLink>
-                    </div>
-                    <div className="p-4">
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-                        <RouterLink to={`/urun/${p.id}`}>{p.title}</RouterLink>
+                    </Box>
+
+                    {/* Yazı Kısmı */}
+                    <Box sx={{ p: 3, pl: 4 }}>
+                      <Typography
+                        variant="subtitle1"
+                        sx={{
+                          fontWeight: 700,
+                          color: "#f97316",
+                          mb: 1,
+                          "& a": {
+                            textDecoration: "none",
+                            color: "#f97316",
+                            "&:hover": { textDecoration: "underline" },
+                          },
+                        }}
+                      >
+                        <RouterLink to={`/products/${p.id}`}>
+                          {p.title}
+                        </RouterLink>
                       </Typography>
-                      <Typography color="text.secondary" className="mt-1">
+
+                      <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary", lineHeight: 1.5 }}
+                      >
                         {p.description}
                       </Typography>
-                    </div>
+                    </Box>
                   </Paper>
                 ))}
           </Box>
+
+          {/* Infinite Scroll sentinel */}
           <div ref={sentinelRef} />
         </Box>
       </Container>

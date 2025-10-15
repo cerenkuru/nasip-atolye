@@ -12,10 +12,10 @@ export default function Nav() {
   const { pathname } = useLocation();
 
   const navItems = [
-    { label: "Ana sayfa", to: "/anasayfa" },
-    { label: "Ürünlerimiz", to: "/urunlerimiz" },
+    { label: "Ana sayfa", to: "/home" },
+    { label: "Ürünlerimiz", to: "/products" },
     { label: "Blog", to: "/blog" },
-    { label: "İletişim", to: "/iletisim" },
+    { label: "İletişim", to: "/contact" },
   ];
 
   return (
@@ -45,7 +45,7 @@ export default function Nav() {
             background: "linear-gradient(to right, #ea580c, #f97316, #fbbf24)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            fontSize: { xs: "1.25rem", md: "2rem" },
+            fontSize: { xs: "1.25rem", md: "3rem" },
             ml: { xs: 1, md: 2 },
           }}
           className="select-none"
@@ -66,7 +66,7 @@ export default function Nav() {
           {navItems.map((item, idx) => {
             const isActive =
               pathname === item.to ||
-              (item.to === "/urunlerimiz" && pathname.startsWith("/urun/"));
+              (item.to === "/products" && pathname.startsWith("/products/"));
 
             return (
               <Button
@@ -78,7 +78,7 @@ export default function Nav() {
                   px: { xs: 1.5, md: 2 },
                   py: 0.8,
                   fontWeight: 600,
-                  fontSize: "0.95rem",
+                  fontSize: "1.2rem",
                   borderRadius: "9999px",
                   backgroundColor: isActive ? "#f97316" : "transparent",
                   color: isActive ? "#fff" : "#f97316",

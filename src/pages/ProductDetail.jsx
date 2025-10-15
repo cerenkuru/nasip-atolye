@@ -23,7 +23,7 @@ export default function ProductDetail() {
     return (
       <Container className="container-contained" sx={{ py: { xs: 6, md: 10 } }}>
         <Typography variant="h6">Ürün bulunamadı.</Typography>
-        <Button component={RouterLink} to="/urunlerimiz" sx={{ mt: 2 }}>
+        <Button component={RouterLink} to="/products" sx={{ mt: 2 }}>
           Ürünlere dön
         </Button>
       </Container>
@@ -41,7 +41,7 @@ export default function ProductDetail() {
           <Button color="inherit" component={RouterLink} to="/">
             Ana Sayfa
           </Button>
-          <Button color="inherit" component={RouterLink} to="/urunlerimiz">
+          <Button color="inherit" component={RouterLink} to="/products">
             Ürünlerimiz
           </Button>
           <Typography color="text.secondary">{product.title}</Typography>

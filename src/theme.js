@@ -3,9 +3,9 @@ import { createTheme } from "@mui/material/styles";
 const theme = createTheme({
   palette: {
     mode: "light",
-    primary: { main: "#f97316" }, // orange-500
-    secondary: { main: "#fb923c" }, // orange-400
-    background: { default: "#f8fafc", paper: "#ffffff" }, // off-white/snow
+    primary: { main: "#f97316" },
+    secondary: { main: "#fb923c" },
+    background: { default: "#f8fafc", paper: "#ffffff" },
     text: { primary: "#0f172a", secondary: "#334155" },
   },
   shape: {

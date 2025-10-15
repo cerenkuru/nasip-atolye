@@ -22,8 +22,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="home" replace /> },
       { path: "home", element: <App /> },
-      { path: "urunlerimiz", element: <Urunlerimiz /> },
-      { path: "urun/:id", element: <ProductDetail /> },
+      { path: "products", element: <Urunlerimiz /> },
+      { path: "products/:id", element: <ProductDetail /> },
       {
         path: "contact",
         element: <Contact />,

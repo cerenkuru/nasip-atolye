@@ -8,7 +8,6 @@ import {
   Typography,
 } from "@mui/material";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import { useState } from "react";
 export default function Contact() {
   const onSubmit = async (event) => {
     event.preventDefault();

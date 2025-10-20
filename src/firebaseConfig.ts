@@ -10,13 +10,13 @@ import { getAnalytics } from "firebase/analytics"; // Analitik şu an için şar
 
 // 2. Firebase Konfigürasyonu (Sizin Kendi Değerleriniz)
 const firebaseConfig = {
-    apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
-    authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
-    storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
-    appId: process.env.REACT_APP_FIREBASE_APP_ID,
-    measurementId: process.env.REACT_APP_FIREBASE_MEASUREMENT_ID
+    apiKey: "AIzaSyCsCzmphPvPaK_qLWNizj-EfOsuKe96FIM",
+    authDomain: "nasip-atolye.firebaseapp.com",
+    projectId: "nasip-atolye",
+    storageBucket: "nasip-atolye.firebasestorage.app",
+    messagingSenderId: "57924194815",
+    appId: "1:57924194815:web:67ae130c75cd91156597ca",
+    measurementId: "G-Y66QV18TR9"
 };
 
 // 3. Firebase'i Başlatma

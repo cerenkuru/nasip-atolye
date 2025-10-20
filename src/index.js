@@ -14,6 +14,7 @@ import Urunlerimiz from "./pages/Urunlerimiz";
 import ProductDetail from "./pages/ProductDetail";
 import Layout from "./pages/Layout";
 import Contact from "./pages/Contact";
+import AdminApp from "./admin/Admin.jsx";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,11 @@ const router = createBrowserRouter([
       {
         path: "contact",
         element: <Contact />,
+      },
+      {
+        // ADMIN PANELİ ROTASI (NAV ve FOOTER'dan bağımsızdır)
+        path: "/admin",
+        element: <AdminApp />, // AdminApp bileşeni burada çağrılır
       },
     ],
   },

@@ -1,18 +1,21 @@
-rules_version='2'
-
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    
+    // Genel olarak herkesin okuma izni olmalı ki, site ürünleri gösterebilsin.
+    // Adminler, giriş yaptığı için bu kuraldan zaten yararlanır.
+    match /products/{productId} {
+      allow read: true;
+      // SADECE GİRİŞ YAPAN KULLANICILARIN (ADMINLERİN) yazma, güncelleme ve silme izni olmalı.
+      allow write: if request.auth != null;
+    }
+    
+    // Admin Panelinde kullanacağınız diğer koleksiyonlar (örneğin ayarlar) için de 
+    // Admin yazma izni kuralını uygulayabilirsiniz.
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2025, 11, 19);
+      // Varsayılan olarak her şeyi kısıtla. 
+      // Yukarıda özel izin verdiğiniz koleksiyonlar dışındaki her şeyi reddet.
+      allow read, write: if false; 
     }
   }
 }

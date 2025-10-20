@@ -46,23 +46,47 @@ export default function ProductDetail() {
           </Button>
           <Typography color="text.secondary">{product.title}</Typography>
         </Breadcrumbs>
+
         <Paper className="rounded-2xl overflow-hidden bg-slate-800/60 border border-white/10">
-          <Stack direction={{ xs: "column", md: "row" }} spacing={0}>
-            <div className="md:w-1/2 aspect-square bg-slate-700">
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={{ xs: 0, md: 4 }} // Görselle metin arasında boşluk
+            alignItems="center" // Dikey hizalama
+          >
+            {/* Görsel */}
+            <Box className="md:w-1/2 aspect-square bg-slate-700 rounded-2xl overflow-hidden">
               <img
                 src={product.image}
                 alt={product.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full rounded-2xl object-cover"
               />
-            </div>
-            <div className="md:w-1/2 p-6 md:p-8">
+            </Box>
+
+            {/* Ürün Bilgisi */}
+            <Box
+              className="md:w-1/2"
+              sx={{
+                px: { xs: 4, md: 6 },
+                py: { xs: 4, md: 6 },
+                maxWidth: 500, // Yazı bloğunu daraltarak daha dengeli görünüm
+              }}
+            >
               <Typography variant="h4" sx={{ fontWeight: 800 }}>
                 {product.title}
               </Typography>
-              <Typography color="text.secondary" className="mt-2">
+
+              <Typography
+                color="text.secondary"
+                sx={{ mt: 2, lineHeight: 1.6 }}
+              >
                 {product.description}
               </Typography>
-              <Stack direction="row" spacing={1} className="mt-3">
+
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ mt: 3, flexWrap: "wrap" }}
+              >
                 {(product.tags || []).map((t) => (
                   <span
                     key={t}
@@ -72,7 +96,8 @@ export default function ProductDetail() {
                   </span>
                 ))}
               </Stack>
-              <Stack
+
+              {/* <Stack
                 direction={{ xs: "column", sm: "row" }}
                 spacing={2}
                 sx={{ mt: 4 }}
@@ -81,8 +106,8 @@ export default function ProductDetail() {
                 <Button variant="outlined" color="secondary">
                   Paylaş
                 </Button>
-              </Stack>
-            </div>
+              </Stack> */}
+            </Box>
           </Stack>
         </Paper>
       </Container>

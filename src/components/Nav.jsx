@@ -27,7 +27,7 @@ export default function Nav() {
           alignItems: "center",
           justifyContent: "space-between",
           minHeight: "100px",
-          py: 3,
+          py: 2,
           px: { xs: 2, md: 6 },
         }}
       >
@@ -45,7 +45,7 @@ export default function Nav() {
             background: "linear-gradient(to right, #ea580c, #f97316, #fbbf24)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            fontSize: { xs: "1.25rem", md: "3rem" },
+            fontSize: { xs: "1.25rem", md: "2rem" },
             ml: { xs: 1, md: 2 },
           }}
           className="select-none"
@@ -78,7 +78,7 @@ export default function Nav() {
                   px: { xs: 1.5, md: 2 },
                   py: 0.8,
                   fontWeight: 600,
-                  fontSize: "1.2rem",
+                  fontSize: "0.9rem",
                   borderRadius: "9999px",
                   backgroundColor: isActive ? "#f97316" : "transparent",
                   color: isActive ? "#fff" : "#f97316",

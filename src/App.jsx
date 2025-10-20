@@ -55,172 +55,210 @@ function HeroCarousel() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % carouselSlides.length);
-    }, 3000);
-
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
 
-  const goToSlide = (index) => {
-    setCurrentSlide(index);
-  };
-
-  const nextSlide = () => {
+  const goToSlide = (index) => setCurrentSlide(index);
+  const nextSlide = () =>
     setCurrentSlide((prev) => (prev + 1) % carouselSlides.length);
-  };
-
-  const prevSlide = () => {
+  const prevSlide = () =>
     setCurrentSlide(
       (prev) => (prev - 1 + carouselSlides.length) % carouselSlides.length
     );
-  };
 
   return (
     <Box
-      className="text-white"
       sx={{
-        py: { xs: 5, md: 6 },
-        // mt: "px",
+        py: { xs: 4, sm: 6, md: 8 },
         position: "relative",
         backgroundColor: "#1e293b",
+        overflow: "hidden",
       }}
     >
-      <Container>
-        <Box
+      <Container
+        maxWidth="lg"
+        sx={{
+          color: "white",
+          position: "relative",
+          minHeight: { xs: "260px", sm: "340px", md: "440px" },
+        }}
+      >
+        {/* Sol Ok */}
+        <IconButton
+          onClick={prevSlide}
           sx={{
-            position: "relative",
-            minHeight: { xs: "300px", md: "500px" },
+            position: "absolute",
+            left: { xs: -10, sm: -20, md: -70 },
+            top: "50%",
+            transform: "translateY(-50%)",
+            zIndex: 2,
+            backgroundColor: "rgba(249, 115, 22, 0.1)",
+            width: { xs: 34, sm: 42, md: 48 },
+            height: { xs: 34, sm: 42, md: 48 },
+            "&:hover": { backgroundColor: "rgba(249, 115, 22, 0.2)" },
           }}
         >
-          {/* Sol Ok */}
-          <IconButton
-            onClick={prevSlide}
+          <Typography
             sx={{
-              position: "absolute",
-              left: { xs: -20, md: -200 },
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 2,
-              backgroundColor: "rgba(249, 115, 22, 0.1)",
-              width: 48,
-              height: 48,
-              "&:hover": { backgroundColor: "rgba(249, 115, 22, 0.2)" },
+              fontSize: { xs: "18px", sm: "22px", md: "24px" },
+              fontWeight: 700,
+              color: "#f97316",
             }}
           >
-            <Typography
-              sx={{ fontSize: "24px", fontWeight: 700, color: "#f97316" }}
-            >
-              ‹
-            </Typography>
-          </IconButton>
+            ‹
+          </Typography>
+        </IconButton>
 
-          {/* Carousel İçeriği */}
-          {carouselSlides.map((slide, index) => (
-            <Box
-              key={slide.id}
-              sx={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                opacity: currentSlide === index ? 1 : 0,
-                transition: "opacity 0.5s ease-in-out",
-                pointerEvents: currentSlide === index ? "auto" : "none",
-              }}
-            >
-              <Box
-                textAlign={{ xs: "center", md: "left", color: "white" }}
-                sx={{ py: 6 }}
-              >
-                <Typography variant="h2" sx={{ fontWeight: 900, mb: 2 }}>
-                  {slide.title}
-                </Typography>
-                <Typography
-                  variant="h6"
-                  sx={{ mb: 4, color: "rgba(255, 255, 255, 0.7)" }}
-                >
-                  {slide.subtitle}
-                </Typography>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={2}
-                  justifyContent={{ xs: "center", md: "flex-start" }}
-                >
-                  <Button
-                    size="large"
-                    variant="contained"
-                    to={`/products`}
-                    component={RouterLink}
-                  >
-                    {slide.buttonText1}
-                  </Button>
-                  <Button
-                    size="large"
-                    variant="outlined"
-                    color="secondary"
-                    to={`/contact`}
-                    component={RouterLink}
-                  >
-                    {slide.buttonText2}
-                  </Button>
-                </Stack>
-              </Box>
-            </Box>
-          ))}
-
-          {/* Sağ Ok */}
-          <IconButton
-            onClick={nextSlide}
+        {/* Slide İçeriği */}
+        {carouselSlides.map((slide, index) => (
+          <Box
+            key={slide.id}
             sx={{
               position: "absolute",
-              right: { xs: -20, md: 0 },
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 2,
-              backgroundColor: "rgba(249, 115, 22, 0.1)",
-              width: 48,
-              height: 48,
-              "&:hover": { backgroundColor: "rgba(249, 115, 22, 0.2)" },
+              inset: 0,
+              opacity: currentSlide === index ? 1 : 0,
+              transition: "opacity 0.6s ease-in-out",
+              pointerEvents: currentSlide === index ? "auto" : "none",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              px: { xs: 2, sm: 3, md: 4 },
             }}
           >
-            <Typography
-              sx={{ fontSize: "24px", fontWeight: 700, color: "#f97316" }}
-            >
-              ›
-            </Typography>
-          </IconButton>
-        </Box>
-
-        {/* Dots - Alt kısımda */}
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            mt: 4,
-          }}
-        >
-          <Stack direction="row" spacing={1}>
-            {carouselSlides.map((_, index) => (
-              <Box
-                key={index}
-                onClick={() => goToSlide(index)}
+            <Box>
+              <Typography
+                variant="h2"
                 sx={{
-                  width: currentSlide === index ? 32 : 12,
-                  height: 12,
-                  borderRadius: "6px",
-                  backgroundColor:
-                    currentSlide === index ? "#f97316" : "#d1d5db",
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    backgroundColor:
-                      currentSlide === index ? "#fb923c" : "#9ca3af",
+                  fontSize: {
+                    xs: "1.4rem",
+                    sm: "2rem",
+                    md: "2.6rem",
+                    lg: "3rem",
                   },
+                  fontWeight: 900,
+                  mb: { xs: 1.5, sm: 2 },
                 }}
-              />
-            ))}
-          </Stack>
-        </Box>
+              >
+                {slide.title}
+              </Typography>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontSize: { xs: "0.9rem", sm: "1.1rem", md: "1.25rem" },
+                  mb: { xs: 2.5, sm: 3.5 },
+                  color: "rgba(255,255,255,0.7)",
+                }}
+              >
+                {slide.subtitle}
+              </Typography>
+
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={2}
+                justifyContent="center"
+                alignItems="center"
+              >
+                <Button
+                  size="medium"
+                  variant="contained"
+                  to="/products"
+                  component={RouterLink}
+                  sx={{
+                    fontSize: { xs: "0.8rem", sm: "0.9rem", md: "1rem" },
+                    px: { xs: 2, sm: 3 },
+                    py: { xs: 0.6, sm: 0.8, md: 1 },
+                    borderRadius: "9999px",
+                    background: "linear-gradient(to right, #f97316, #fb923c)",
+                    "&:hover": {
+                      background: "linear-gradient(to right, #fb923c, #fdba74)",
+                    },
+                  }}
+                >
+                  {slide.buttonText1}
+                </Button>
+                <Button
+                  size="medium"
+                  variant="outlined"
+                  color="secondary"
+                  to="/contact"
+                  component={RouterLink}
+                  sx={{
+                    borderRadius: "9999px",
+                    fontSize: { xs: "0.8rem", sm: "0.9rem", md: "1rem" },
+                    px: { xs: 2, sm: 3 },
+                    py: { xs: 0.6, sm: 0.8, md: 1 },
+                    borderColor: "#f97316",
+                    color: "#f97316",
+                    "&:hover": {
+                      backgroundColor: "#f97316",
+                      color: "white",
+                      borderColor: "#f97316",
+                    },
+                  }}
+                >
+                  {slide.buttonText2}
+                </Button>
+              </Stack>
+            </Box>
+          </Box>
+        ))}
+
+        {/* Sağ Ok */}
+        <IconButton
+          onClick={nextSlide}
+          sx={{
+            position: "absolute",
+            right: { xs: -10, sm: -20, md: -70 },
+            top: "50%",
+            transform: "translateY(-50%)",
+            zIndex: 2,
+            backgroundColor: "rgba(249, 115, 22, 0.1)",
+            width: { xs: 34, sm: 42, md: 48 },
+            height: { xs: 34, sm: 42, md: 48 },
+            "&:hover": { backgroundColor: "rgba(249, 115, 22, 0.2)" },
+          }}
+        >
+          <Typography
+            sx={{
+              fontSize: { xs: "18px", sm: "22px", md: "24px" },
+              fontWeight: 700,
+              color: "#f97316",
+            }}
+          >
+            ›
+          </Typography>
+        </IconButton>
+
+        {/* Dots */}
+        <Stack
+          direction="row"
+          spacing={1}
+          justifyContent="center"
+          sx={{
+            mt: { xs: 3, sm: 4 },
+            position: "absolute",
+            bottom: { xs: 16, sm: 20 },
+            left: 0,
+            right: 0,
+          }}
+        >
+          {carouselSlides.map((_, index) => (
+            <Box
+              key={index}
+              onClick={() => goToSlide(index)}
+              sx={{
+                width: currentSlide === index ? 20 : 8,
+                height: 8,
+                borderRadius: "6px",
+                backgroundColor: currentSlide === index ? "#f97316" : "#d1d5db",
+                cursor: "pointer",
+                transition: "all 0.3s ease",
+              }}
+            />
+          ))}
+        </Stack>
       </Container>
     </Box>
   );
@@ -230,8 +268,13 @@ function ProductsOverview() {
   const topFour = products.slice(0, 4);
 
   return (
-    <Container maxWidth="xl" sx={{ py: { xs: 6, md: 10 } }}>
-      {/* Başlık kısmı */}
+    <Container
+      maxWidth="xl"
+      sx={{
+        py: { xs: 6, md: 10 },
+        px: { xs: 3, sm: 6, md: 8 },
+      }}
+    >
       <Stack
         direction={{ xs: "column", sm: "row" }}
         alignItems={{ xs: "start", sm: "center" }}
@@ -239,7 +282,7 @@ function ProductsOverview() {
         sx={{ mb: 5 }}
       >
         <Typography
-          variant="h4"
+          variant="h5"
           sx={{
             fontWeight: 800,
             WebkitBackgroundClip: "text",
@@ -271,29 +314,27 @@ function ProductsOverview() {
       {/* Kartlar */}
       <Box
         sx={{
-          display: "flex",
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(2, 1fr)",
+            md: "repeat(4, 1fr)", // 👈 4 ürün eşit dağılır
+          },
           gap: 3,
-          flexWrap: "nowrap",
-          overflowX: "auto",
-          scrollBehavior: "smooth",
-          pb: 2,
-          "&::-webkit-scrollbar": { display: "none" },
         }}
       >
         {topFour.map((p) => (
           <Paper
             key={p.id}
-            elevation={4}
+            elevation={3}
             sx={{
-              flex: { xs: "0 0 85%", sm: "0 0 48%", md: "0 0 23%" },
-              borderRadius: 4,
+              borderRadius: 3,
               overflow: "hidden",
               border: "1px solid rgba(255,255,255,0.1)",
-              transition: "all 0.35s ease",
-              position: "relative",
+              transition: "all 0.3s ease",
               "&:hover": {
-                transform: "translateY(-6px) scale(1.02)",
-                boxShadow: "0 8px 24px rgba(249,115,22,0.25)",
+                transform: "translateY(-5px) scale(1.02)",
+                boxShadow: "0 8px 18px rgba(249,115,22,0.25)",
                 borderColor: "rgba(249,115,22,0.4)",
               },
             }}
@@ -301,9 +342,8 @@ function ProductsOverview() {
             {/* Görsel */}
             <Box
               sx={{
-                position: "relative",
+                height: 180,
                 overflow: "hidden",
-                height: 260,
                 "& img": {
                   width: "100%",
                   height: "100%",
@@ -311,36 +351,23 @@ function ProductsOverview() {
                   transition: "transform 0.5s ease",
                 },
                 "&:hover img": {
-                  transform: "scale(1.1)",
+                  transform: "scale(1.08)",
                 },
               }}
             >
               <RouterLink to={`/products/${p.id}`}>
                 <img src={p.image} alt={p.title} />
               </RouterLink>
-
-              {/* Hover overlay efekti */}
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0))",
-                  opacity: 0,
-                  transition: "opacity 0.4s ease",
-                  "&:hover": { opacity: 1 },
-                }}
-              />
             </Box>
 
             {/* Bilgi Alanı */}
-            <Box sx={{ p: 3 }}>
+            <Box sx={{ p: 2 }}>
               <Typography
-                variant="h6"
+                variant="subtitle1"
                 sx={{
                   fontWeight: 700,
                   color: "#000",
-                  mb: 1,
+                  mb: 0.5,
                   "& a": {
                     color: "#000",
                     textDecoration: "none",
@@ -354,25 +381,27 @@ function ProductsOverview() {
               <Typography
                 variant="body2"
                 sx={{
-                  color: "#000",
-                  mb: 2,
-                  lineHeight: 1.5,
-                  minHeight: "3em",
+                  color: "#555",
+                  mb: 1.5,
+                  lineHeight: 1.4,
+                  minHeight: "2.8em",
                 }}
               >
                 {p.description}
               </Typography>
 
               <Button
+                size="small"
                 variant="contained"
                 component={RouterLink}
                 to={`/products/${p.id}`}
                 sx={{
                   textTransform: "none",
                   borderRadius: "9999px",
-                  px: 3,
-                  py: 1,
+                  px: 2.5,
+                  py: 0.5,
                   fontWeight: 600,
+                  fontSize: "0.85rem",
                   background: "linear-gradient(to right, #f97316, #fb923c)",
                   "&:hover": {
                     background: "linear-gradient(to right, #fb923c, #fdba74)",

@@ -6,7 +6,7 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore"; // Firestore için
 import { getStorage } from "firebase/storage";     // Storage için
 import { getAuth } from "firebase/auth";           // Authentication için
-import { getAnalytics } from "firebase/analytics"; // Analitik şu an için şart değil
+// import { getAnalytics } from "firebase/analytics"; // Analitik şu an için şart değil
 
 // 2. Firebase Konfigürasyonu (Sizin Kendi Değerleriniz)
 const firebaseConfig = {
@@ -28,6 +28,6 @@ export const storage = getStorage(app);   // Görsel Depolama
 export const auth = getAuth(app);         // Kimlik Doğrulama (Admin Girişi için)
 
 // İsteğe bağlı olarak:
-const analytics = getAnalytics(app);
+// const analytics = getAnalytics(app);
 // export { analytics };
 export default app;

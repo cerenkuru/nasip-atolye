@@ -189,14 +189,15 @@ const AdminPanel = ({ user }) => {
 // ------------------ ÜRÜN EKLEME ------------------
 const ProductManager = () => {
   const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name || !file) {
-      setMessage("⚠️ Lütfen ürün adı ve görsel ekleyin.");
+    if (!name || !file || !description) {
+      setMessage("⚠️ Lütfen tüm alanları doldurun.");
       return;
     }
 
@@ -210,12 +211,14 @@ const ProductManager = () => {
 
       await addDoc(collection(db, "products"), {
         name,
+        description,
         imageUrl,
         createdAt: new Date(),
       });
 
       setMessage("✅ Ürün başarıyla eklendi!");
       setName("");
+      setDescription("");
       setFile(null);
     } catch (err) {
       setMessage("❌ Hata: " + err.message);
@@ -244,6 +247,18 @@ const ProductManager = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             fullWidth
+            required
+            InputProps={{ sx: { fontSize: "0.9rem" } }}
+            InputLabelProps={{ sx: { fontSize: "0.85rem" } }}
+          />
+          <TextField
+            label="Açıklama"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            fullWidth
+            multiline
+            rows={3}
+            required
             InputProps={{ sx: { fontSize: "0.9rem" } }}
             InputLabelProps={{ sx: { fontSize: "0.85rem" } }}
           />

@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link as RouterLink } from "react-router-dom";
-import { products } from "../data/products";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebaseConfig.ts";
 import {
   Box,
   Breadcrumbs,
@@ -13,11 +14,40 @@ import {
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const productId = Number(id);
-  const product = useMemo(
-    () => products.find((p) => p.id === productId),
-    [productId]
-  );
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      setLoading(true);
+      try {
+        const docRef = doc(db, "products", id);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          setProduct({ id: docSnap.id, ...docSnap.data() });
+        } else {
+          setProduct(null);
+        }
+      } catch (err) {
+        console.error("Ürün çekilirken hata:", err);
+        setProduct(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <Container className="container-contained" sx={{ py: { xs: 6, md: 10 } }}>
+        <Typography sx={{ textAlign: "center", color: "#f97316" }}>
+          Ürün yükleniyor...
+        </Typography>
+      </Container>
+    );
+  }
 
   if (!product) {
     return (
@@ -44,20 +74,20 @@ export default function ProductDetail() {
           <Button color="inherit" component={RouterLink} to="/products">
             Ürünlerimiz
           </Button>
-          <Typography color="text.secondary">{product.title}</Typography>
+          <Typography color="text.secondary">{product.name}</Typography>
         </Breadcrumbs>
 
         <Paper className="rounded-2xl overflow-hidden bg-slate-800/60 border border-white/10">
           <Stack
             direction={{ xs: "column", md: "row" }}
-            spacing={{ xs: 0, md: 4 }} // Görselle metin arasında boşluk
-            alignItems="center" // Dikey hizalama
+            spacing={{ xs: 0, md: 4 }}
+            alignItems="center"
           >
             {/* Görsel */}
             <Box className="md:w-1/2 aspect-square bg-slate-700 rounded-2xl overflow-hidden">
               <img
-                src={product.image}
-                alt={product.title}
+                src={product.imageUrl}
+                alt={product.name}
                 className="w-full h-full rounded-2xl object-cover"
               />
             </Box>
@@ -68,11 +98,11 @@ export default function ProductDetail() {
               sx={{
                 px: { xs: 4, md: 6 },
                 py: { xs: 4, md: 6 },
-                maxWidth: 500, // Yazı bloğunu daraltarak daha dengeli görünüm
+                maxWidth: 500,
               }}
             >
               <Typography variant="h4" sx={{ fontWeight: 800 }}>
-                {product.title}
+                {product.name}
               </Typography>
 
               <Typography
@@ -96,17 +126,6 @@ export default function ProductDetail() {
                   </span>
                 ))}
               </Stack>
-
-              {/* <Stack
-                direction={{ xs: "column", sm: "row" }}
-                spacing={2}
-                sx={{ mt: 4 }}
-              >
-                <Button variant="contained">Sepete Ekle</Button>
-                <Button variant="outlined" color="secondary">
-                  Paylaş
-                </Button>
-              </Stack> */}
             </Box>
           </Stack>
         </Paper>
